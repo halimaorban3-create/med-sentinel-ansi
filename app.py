@@ -100,7 +100,6 @@ tab1, tab2, tab3, tab4 = st.tabs([
     "ذاكرة ANSI",
     "استمرارية الخدمات الصحية HCRI"
 ])
-])
 
 with tab1:
     st.subheader("لوحة المراقبة التجريبية")
