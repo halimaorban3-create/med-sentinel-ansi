@@ -94,10 +94,12 @@ if st.button("تسجيل الخروج"):
     st.rerun()
 
 # التبويبات الرئيسية
-tab1, tab2, tab3 = st.tabs([
+tab1, tab2, tab3, tab4 = st.tabs([
     "نظرة عامة",
     "محاكاة تهديد",
-    "ذاكرة ANSI"
+    "ذاكرة ANSI",
+    "استمرارية الخدمات الصحية HCRI"
+])
 ])
 
 with tab1:
@@ -176,7 +178,102 @@ with tab3:
                 "وسياسات الحماية في Supabase."
             )
 
+with tab4:
+    st.subheader("🏥 مؤشر استمرارية الخدمات الصحية HCRI")
+
+    st.write(
+        "تقييم توضيحي للخدمات الصحية التي قد تتأثر "
+        "بتهديد أو تعطل نظام رقمي."
+    )
+
+    services = [
+        "الطوارئ",
+        "المختبر",
+        "الصيدلية",
+        "سجلات المرضى"
+    ]
+
+    if "last_result" not in st.session_state:
+        st.info(
+            "ابدئي أولاً بمحاكاة تهديد حتى يمكن تقييم "
+            "تأثيره المحتمل على الخدمات الصحية."
+        )
+    else:
+        r = st.session_state["last_result"]
+
+        st.write("**السيناريو:**",
+                 st.session_state.get("last_scenario", "غير محدد"))
+
+        st.metric(
+            "درجة الخطر التوضيحية",
+            f'{r["risk_score"]}/100'
+        )
+
+        st.divider()
+
+        st.markdown("### خريطة اعتماد الخدمات الصحية")
+
+        digital_system = st.text_input(
+            "النظام الرقمي محل التقييم",
+            value="نظام رقمي تجريبي"
+        )
+
+        dependency_status = st.radio(
+            "حالة المعلومات عن ارتباط النظام بالخدمات:",
+            [
+                "غير مكتملة",
+                "تم التحقق من وجود علاقة",
+                "لم تُثبت علاقة حتى الآن"
+            ]
+        )
+
+        selected_services = st.multiselect(
+            "الخدمات الصحية محل المراجعة",
+            services
+        )
+
+        st.divider()
+
+        if dependency_status == "غير مكتملة":
+            st.warning(
+                "⚠️ تحذير احترازي مؤقت: المعلومات غير كافية "
+                "لتحديد الخدمات المتأثرة. يجب التحقق البشري."
+            )
+
+            if selected_services:
+                st.write(
+                    "**الخدمات التي تحتاج إلى مراجعة:**",
+                    "، ".join(selected_services)
+                )
+
+        elif dependency_status == "تم التحقق من وجود علاقة":
+            if selected_services:
+                st.warning(
+                    "⚠️ تأثير تشغيلي محتمل على الخدمات التالية:"
+                )
+                for service in selected_services:
+                    st.write("•", service)
+
+                st.info(
+                    "هذه نتيجة تقييم افتراضي، وليست تأكيداً "
+                    "على حدوث تعطّل فعلي."
+                )
+            else:
+                st.info("حددي الخدمات المرتبطة بالنظام.")
+
+        else:
+            st.info(
+                "لم تُثبت علاقة بين النظام والخدمات المختارة. "
+                "هذا لا يعني أن الخدمات آمنة أو خالية من المخاطر."
+            )
+
+    st.caption(
+        "HCRI Prototype: بيانات اصطناعية وتقييم توضيحي فقط. "
+        "جميع النتائج تحتاج إلى مراجعة بشرية."
+    )
+
     st.divider()
+
     st.subheader("الملاحظات المحفوظة")
 
     try:
