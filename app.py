@@ -93,7 +93,14 @@ if st.button("تسجيل الخروج"):
     st.session_state.refresh_token = None
     st.rerun()
 
+# تهيئة نتائج الجلسة
+if "last_result" not in st.session_state:
+    st.session_state["last_result"] = None
+
+if "last_scenario" not in st.session_state:
+    st.session_state["last_scenario"] = None
 # التبويبات الرئيسية
+
 tab1, tab2, tab3, tab4 = st.tabs([
     "نظرة عامة",
     "محاكاة تهديد",
@@ -192,7 +199,7 @@ with tab4:
         "سجلات المرضى"
     ]
 
-    if "last_result" not in st.session_state:
+    if st.session_state.get("last_result") is None:
         st.info(
             "ابدئي أولاً بمحاكاة تهديد حتى يمكن تقييم "
             "تأثيره المحتمل على الخدمات الصحية."
