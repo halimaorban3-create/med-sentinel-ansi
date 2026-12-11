@@ -132,9 +132,8 @@ with tab2:
         st.session_state["last_result"] = result
         st.session_state["last_scenario"] = selected
 
-    if 
-    isinstance(st.session_state.get("last_result"), dict) and "risk_score" in st.session_state["last_result"]:
-    r = st.session_state["last_result"]
+           if isinstance(st.session_state.get("last_result"), dict) and "risk_score" in st.session_state["last_result"]:
+            r = st.session_state["last_result"] 
 
         st.metric(
             "درجة الخطر التوضيحية",
